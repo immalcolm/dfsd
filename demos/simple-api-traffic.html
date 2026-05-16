@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load Traffic Camera Data</title>
+</head>
+<body>
+    <h1>Traffic Camera Data</h1>
+    <div id="camera-data"></div>
+    <script>
+        fetch("https://api.data.gov.sg/v1/transport/traffic-images") //GET URL or send our REQUEST
+            .then(response => response.json()) // response given convert to json so we can deal with it better
+            .then(data => {
+                const cameraDataDiv = document.getElementById("camera-data");
+                data.items.forEach(item => {
+                    const cameraInfo = document.createElement("p");
+                    console.log(item);
+                    item.cameras.forEach(camera => {
+                        console.log(`Camera ID: ${camera.camera_id}, Image URL: ${camera.image}`);
+                        const cameraInfo = document.createElement("p");
+                        cameraInfo.innerHTML = `Camera ID: ${camera.camera_id}, Image URL: <img src='${camera.image}'>`;
+                        cameraDataDiv.appendChild(cameraInfo);
+                    });
+                    //cameraInfo.textContent = `Camera ID: ${item.camera_id}, Image URL: ${item.image}`;
+                    //cameraDataDiv.appendChild(cameraInfo);
+                });
+            })
+            .catch(error => console.error("Error loading traffic camera data:", error));
+    </script>
+</body>
+</html>

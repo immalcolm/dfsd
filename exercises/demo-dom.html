@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            font-weight:bold;
+            border:1px solid #333;
+            background-color: lightcoral;
+            color:white;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        button:hover{
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>DOM Manipulation</h1>
+    <h3>Counter . Click until HappY!!</h3>
+    <h4 id="counter">Counter: 
+        <span id="counter-value">0</span>
+    </h4>
+    <button id="btn-increment"> +Like </button>
+    <input type="text" id="txt-name" placeholder="Enter your name"/>
+    <script>
+        //simple counter to increase button click
+        const btnIncrement = document.getElementById('btn-increment');
+        const counterValue = document.getElementById('counter-value');
+        btnIncrement.addEventListener('click', function(){
+            //alert("Button Clicked!!!!!")
+            let currentValue = parseInt(counterValue.textContent);
+            counterValue.textContent++;
+            if(currentValue >=5){
+                document.getElementById('counter-value').style.color = 'green';
+                //document.getElementById('counter-value').className = 'happy'; //add happy class to counter value
+            }
+        })
+    </script>
+</body>
+</html>

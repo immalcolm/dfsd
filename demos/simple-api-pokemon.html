@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon API</title>
+
+</head>
+
+<body>
+    <h1>Pokemon API Demo</h1>
+    Name: <span id="name"></span><br>
+    Base Happiness: <span id="base_happiness"></span><br>
+    Capture Rate: <span id="capture_rate"></span><br>
+    <script>
+        const requestOptions = {
+            method: "GET",
+            redirect: "follow"
+        };
+
+        fetch("https://pokeapi.co/api/v2/pokemon-species/aegislash", requestOptions)
+            .then((response) => response.json()) //convert the response back to JSON
+            .then((result) => {
+                //console.log(result)
+                console.log(result.name)
+                console.log(result.base_happiness)
+                console.log(result.capture_rate)
+                document.getElementById("name").textContent = result.name;
+                document.getElementById("base_happiness").textContent = result.base_happiness;
+                document.getElementById("capture_rate").textContent = result.capture_rate;
+                //console.log(result)
+            })
+            .catch((error) => console.error(error));
+    </script>
+</body>
+
+</html>
