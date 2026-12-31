@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo</title>
+    <!-- where to put CSS cascading style sheet -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #848484;
+        }
+
+        .red-text {
+            color: red;
+            font-size: 32px;
+        }
+
+        @media screen and (min-width: 360px) {
+
+            /* when the browser viewport is at least 576px apply rules here */
+            .red-text {
+                color: blue;
+                font-size: 48px;
+            }
+        }
+
+        @media screen and (min-width: 576px) {
+
+            /* when the browser viewport is at least 576px apply rules here */
+            .red-text {
+                color: blue;
+                font-size: 96px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1 style="color:red;" class="red">DOM Demo
+        <p class="red">This is a simple DOM demo.</p>
+        <div class="x">This is a simple DOM demo.
+
+            <p class="green">This is a green paragraph.</p>
+        </div>
+
+    </h1>–
+    <p class="red">This is a simple DOM demo.</p>
+
+    <form>
+        <input type="text" id="txtName" name="txtName" class="red" placeholder="Hey please enter your name">
+        <input type="submit" id="btnSubmit" value="Submit">
+    </form>
+
+    <form>
+        <input type="text" id="txtName" placeholder="Hey please enter your name">
+        <input type="submit" id="btnSubmit" value="Submit">
+        <button id="btnSubmit">this is just a button</button>
+    </form>
+    User Input: <span id="userInput"></span>
+
+    <script>
+        const redElements = document.getElementsByClassName('red');
+        const txtName = document.getElementById('txtName');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const userInput = document.getElementById('userInput');
+        //add interactivity to the button
+        //<NODE>.addEventListener(<event_type>, <callback_function>);
+        btnSubmit.addEventListener('click', function (e) {
+            e.preventDefault(); // Prevent form submission
+            console.log('Button clicked!');
+            console.log('Input value:', txtName.value);
+            userInput.innerHTML = `<b>${txtName.value}</b>`; // Display the input value
+        });
+    </script>
+</body>
+
+</html>

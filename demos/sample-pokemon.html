@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Pokemon</title>
+</head>
+
+<body>
+    <h1>Pokemon API Demo</h1>
+
+    <section>
+        <h2>Pokemon Info</h2>
+        <p>Name: <span id="pokemonName"></span></p>
+        <ul>
+            <li>Base Experience: <span id="baseExperience"></span></li>
+            <li>Height: <span id="height"></span></li>
+            <li>Order: <span id="order"></span></li>
+            <li>Weight: <span id="weight"></span></li>
+        </ul>
+
+
+    </section>
+
+    <script>
+        //https://pokeapi.co/api/v2/pokemon/ditto
+        const requestOptions = {
+            method: "GET",
+            redirect: "follow"
+        };
+
+        fetch("https://pokeapi.co/api/v2/pokemon/ditto", requestOptions)
+            .then((response) => response.text())
+            .then((result) => {
+                let data = JSON.parse(result);
+                console.log(data);
+                document.getElementById("pokemonName").textContent = data.pokemonName;
+                document.getElementById("baseExperience").textContent = data.base_experience;
+                document.getElementById("height").textContent = data.height;
+                document.getElementById("order").textContent = data.order;
+                document.getElementById("weight").textContent = data.weight;
+            })
+            .catch((error) => console.error(error));
+
+    </script>
+</body>
+
+</html>

@@ -1,4 +1,8 @@
 
+
+
+
+
 //declare variables
 //3 key ways to declar variables
 var number = 0; 

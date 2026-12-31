@@ -27,10 +27,16 @@ if (hotList2.length >= 3) {
 }
 
 
+//Write code using the `getElementsByTagName()` function and check if there are at 
+// /least one list item `li` found with the class attribute of `hot`. 
+// Then change only the 1st element class attribute to “cool”.
 // Task 3
 const hotList3 = document.getElementsByTagName('li')//<li></li>
-if (hotList3.length > 0) {
-  hotList3[0].className = "cool";
+for (let i = 0; i < hotList3.length; i++) {
+  if (hotList3[i].className == "hot") {
+    hotList3[0].className = "cool";
+    break;
+  }
 }
 
 /*
